@@ -11,7 +11,12 @@ As AI-assisted software delivery evolves in the ecosystem, standardizing how hum
 ## 2. Iterative Delivery & Thin Vertical Slices
 **Description:** Breaking down large projects into smaller, verifiable phases. 
 - Prefer "thin vertical slices" over broad, unfinished scaffolding to deliver minimal value and test assumptions early.
-- Perform frequent commits and pushes at points of value. This ensures progress is preserved and makes rollback easier if an AI agent hallucinates or takes a wrong architectural turn.
+- Commit verified increments locally in the assigned workspace. Return the commit SHA, test results and outstanding risks. Builders receive no push credentials. Reviewers inspect that exact SHA in isolation and report findings without changing the candidate.
+
+### Decision rights
+- The human owner approves a specific scope before execution. The controller records approval against the requirements revision and invalidates it on changes. Messages, labels and model scores alone cannot authorize work.
+- The controller manages dispatch, retries, timeouts and audit history. Record the knowledge revision for each run. A changed candidate requires fresh checks and independent review. After three unsuccessful fix-and-review rounds, block and escalate.
+- The owner publishes the branch, opens the pull request and decides whether to merge after required checks pass. Release requires separate owner authorization. Workers cannot approve, publish, merge or deploy.
 
 ## 3. Strict Definition of Done (DoD) & Verification
 **Description:** AI-generated code must not be merged or considered complete without rigorous verification.
@@ -20,7 +25,7 @@ As AI-assisted software delivery evolves in the ecosystem, standardizing how hum
 - Security assessments and architectural reviews must be performed before major PRs are accepted.
 
 ## 4. Continuous Documentation Maintenance
-**Description:** Documentation is the ultimate source of truth for agents.
+**Description:** Keep project facts in version control and live execution state in the controller.
 - Agents must update the project state, decision logs (ADRs), and schemas whenever contracts change.
 - Never rely solely on chat history; write state to Markdown specs so future agents have the correct context.
 
@@ -32,7 +37,7 @@ As AI-assisted software delivery evolves in the ecosystem, standardizing how hum
 ## 6. Automated LLM Evaluations (LLM-as-a-Judge)
 **Description:** Agent skills and outputs should be graded using deterministic harnesses and multi-model sweeps.
 - Evaluate agent performance by comparing outputs with and without a skill loaded.
-- Use an LLM as a judge (e.g., Sonnet or Opus) to score head-to-head A/B tests deterministically, preventing regressions in agent capabilities.
+- Treat model judgments as advisory and potentially variable. Record the rubric, model and inputs. Use repeatable tests for objective gates.
 
 ## 7. Agent Guardrails and Sandbox Containment
 **Description:** Agentic sessions must operate within enforced bounds to ensure safety and prevent runaway costs.
