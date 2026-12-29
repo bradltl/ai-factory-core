@@ -7,7 +7,7 @@ To ensure long-term maintainability and consistency across the ecosystem, all pr
 - **Self-Documenting Structure**: Use descriptive variable and function names to minimize the need for redundant inline comments.
 
 ## 2. Developer Documentation
-- **Standard Project Docs**: Every repository must adopt the 14-part file structure defined in [Standard Project Documentation](standard_project_docs.md). This includes a PRD, Architecture Overview, Decision Log, and Project Status.
+- **Standard Project Docs**: Cover the [minimum project guidance](standard_project_docs.md) in existing files where possible.
 - **Scope**: The documentation must explain how to set up the local environment, run tests, build the project, and understand the core architecture for both human engineers and AI agents.
 
 ## 3. Conventional Commits
@@ -20,8 +20,8 @@ To ensure long-term maintainability and consistency across the ecosystem, all pr
   - `refactor:` for code changes that neither fix a bug nor add a feature
 
 ## 4. CI/CD and Automated Testing
-- **Pipeline Integration**: Automated testing (unit, integration, and deterministic sim tests) must be integrated directly into the Continuous Integration / Continuous Deployment (CI/CD) pipelines.
-- **Quality Gates**: Code cannot be merged into the main branch unless it passes all automated tests and linter checks in the pipeline.
+- **Pipeline Integration**: Run applicable automated checks in CI. Include deterministic simulation tests for simulation behavior.
+- **Quality Gates**: Code cannot be merged into the main branch unless it passes required tests and lint checks for the reviewed commit and receives independent review and owner approval.
 
 ## 5. Logging and Observability
 - **Standard Formats**: Where appropriate, use standard observability frameworks like [OpenTelemetry (OTEL)](https://opentelemetry.io/) to emit metrics, logs, and distributed traces.
