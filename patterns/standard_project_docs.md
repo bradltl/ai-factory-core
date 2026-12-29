@@ -1,8 +1,10 @@
 # Standard Project Documentation Structure
 
-To maintain consistency, traceability, and ease of onboarding for both human engineers and AI agents, every project within the ecosystem must implement the following standardized set of documents. These documents serve as the definitive source of truth for the project's lifecycle.
+Start with a README covering purpose, setup, build, tests and architecture. For agent work, document allowed scope, prohibited actions and verification commands in AGENTS.md or linked guidance. Keep acceptance criteria in the issue or spec. Record significant decisions and document deployment and rollback for operated services.
 
-## Required Documents
+## Optional topics and example filenames
+
+Reuse existing equivalents. Split topics into separate files when useful. Track live work and approvals in their authoritative systems to avoid stale copies.
 
 1. **`00_README.md`**
    - The entry point for the repository. Includes quick start instructions, high-level purpose, and links to all other relevant documentation.
@@ -44,4 +46,4 @@ To maintain consistency, traceability, and ease of onboarding for both human eng
     - A frequently updated snapshot of the current state of the project, recent milestones achieved, and immediate next steps.
 
 14. **`.agent-config.yaml`** (Agent Configuration)
-    - A configuration file residing in the project root that maps specific standard roles (e.g., Principal Engineer, DevOps, Planner) to their required LLM (e.g., Gemini 1.5 Pro) and execution framework (e.g., Antigravity, Autogen). This ensures agents always use the correct models and parameters per project.
+    - Optional [role template](agent_configuration_template.yaml) for projects with a compatible reader. Runtime policy controls actual assignments and permissions.

@@ -1,33 +1,14 @@
 # AI Factory Core
 
-Welcome to the **AI Factory Core** repository. This project serves as a centralized knowledge base, epatterns, skills, tools, and roles to power agentic development.
+Shared engineering references for human contributors and software agents.
 
-## Directory Structure
+## Using this guidance
 
-- `/knowledge` - Technology radar and overarching domain insights.
-- `/patterns` - Architectural and design patterns observed across multiple codebases.
-- `/roles` - Personas and roles required to support the tech stack effectively.
-- `/skills` - The specific programming skills and tool competencies needed for future endeavors.
+1. Read the project's AGENTS.md and approved scope. Runtime restrictions and owner approvals govern execution. Project rules take precedence over shared defaults. If instructions conflict over authority or scope, pause and ask the owner.
+2. Cover the [documentation essentials](patterns/standard_project_docs.md) using existing files. Compare [architecture patterns](patterns/architectural_patterns.md) and the [technology radar](knowledge/technology_radar.md) with project constraints.
+3. Select relevant [roles](roles/roles_and_personas.md) and [skills](skills/required_skills.md). These describe expertise and grant no permissions. The optional [v2 role example](patterns/agent_configuration_template.yaml) replaces model assignments with profile names. Existing v1 consumers need an adapter before switching.
+4. Follow the [delivery and approval workflow](patterns/agentic_work_patterns.md) and [engineering standards](patterns/hygiene_and_standards.md). Builders commit locally. Independent reviewers return findings. The human owner handles publication and merge.
 
-## How to Bootstrap a New Project
+## Maintaining shared knowledge
 
-When spinning up a new project in the ecosystem, follow these steps to leverage the AI Factory Core:
-
-1. **Establish the Documentation Scaffold**
-   - Copy the required 14-part file structure defined in [`patterns/standard_project_docs.md`](patterns/standard_project_docs.md) into your new project's root.
-   - Flesh out the `01_Project_Overview.md` and `02_Product_PRD.md` to ground human and AI contributors.
-
-2. **Configure Your Agents**
-   - Copy [`patterns/agent_configuration_template.yaml`](patterns/agent_configuration_template.yaml) to the root of your new project as `.agent-config.yaml`.
-   - Modify it to assign the correct LLMs (e.g., Gemini 1.5 Pro, Codex) and execution frameworks for the specific roles your project requires.
-
-3. **Align on Architecture and Tech Stack**
-   - Consult the [`knowledge/technology_radar.md`](knowledge/technology_radar.md) to choose approved frameworks (e.g., Next.js, Godot, Go Modules).
-   - Review [`patterns/architectural_patterns.md`](patterns/architectural_patterns.md) to align on structures like Monorepos or Agentic MCP integrations.
-
-4. **Define Team Roles and Workflows**
-   - Reference [`roles/roles_and_personas.md`](roles/roles_and_personas.md) and [`skills/required_skills.md`](skills/required_skills.md) to determine if you need to hire human engineers or configure specific AI sub-agents (e.g., an MCP Integration Specialist vs. a Principal Review Agent).
-   - Adopt the iterative delivery and testing strategies from [`patterns/agentic_work_patterns.md`](patterns/agentic_work_patterns.md).
-
-5. **Enforce Engineering Hygiene**
-   - Ensure the new project implements the logging, CI/CD, testing, and Conventional Commit standards laid out in [`patterns/hygiene_and_standards.md`](patterns/hygiene_and_standards.md).
+Propose reusable, sanitized lessons through reviewed changes. Keep credentials, private project details and operational records out of this public repository. Consumers should pin an approved commit, expose only selected files read-only and record the revision with each job. Updating this repository does not update deployed snapshots.
